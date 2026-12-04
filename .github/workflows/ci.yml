@@ -1,0 +1,55 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - "feature/**"
+  pull_request:
+    branches:
+      - main
+      - production
+
+jobs:
+  pr-description:
+    name: pr-description
+    runs-on: ubuntu-latest
+    steps:
+      - name: Require the pull request sections
+        shell: bash
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          BODY: ${{ github.event.pull_request.body }}
+        run: |
+          if [ "$EVENT_NAME" != "pull_request" ]; then
+            echo "Description is checked when this branch is opened as a pull request."
+            exit 0
+          fi
+          python3 - <<'PY'
+          import os, re, sys
+          body = os.environ.get("BODY") or ""
+          headings = [
+              "Summary",
+              "Visitor-visible result",
+              "How to verify",
+              "Out of this branch",
+          ]
+          missing = []
+          for heading in headings:
+              match = re.search(
+                  rf"(?ms)^##\s+{re.escape(heading)}\s*\n+(.+?)(?=\n##\s|\Z)",
+                  body,
+              )
+              if not match or not match.group(1).strip():
+                  missing.append(heading)
+          if missing:
+              print("Pull request description needs content under: " + ", ".join(missing))
+              sys.exit(1)
+          print("Pull request description includes the required sections.")
+          PY
+
+  build:
+    name: build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Placeholder until the Next.js app is imported
+        run: echo "Phase 0 placeholder. feature/import-next-app replaces this job with tsc and next build."
