@@ -109,6 +109,11 @@ export default function OilReviewPage() {
       <aside className="panel">
         <p className="kicker">Oil slicks</p>
         <h2 className="title-ellipsis" title={scene?.fileName}>{scene?.fileName}</h2>
+        {scene?.imagePath ? (
+          <figure className="scene-still">
+            <img src={scene.imagePath} alt="Recorded Gulf oil probability for 18 Mar 2026" />
+          </figure>
+        ) : null}
         {slicks.length === 0 ? <div className="callout">No oil slicks detected in this scene.</div> : null}
         {slicks.map((slick) => (
           <button
