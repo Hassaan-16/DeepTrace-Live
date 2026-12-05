@@ -584,7 +584,7 @@ export function supplyScene(pendingId: string, input: SceneSupply): SupplySceneR
     refId: sceneId,
     logs: [
       pushable(
-        "Queued as a demo sample job (no model). Start the FastAPI server with NEXT_PUBLIC_API_URL to run the active oil-slick model.",
+        "Queued from the recorded Gulf case. No model server is contacted.",
       ),
     ],
   });

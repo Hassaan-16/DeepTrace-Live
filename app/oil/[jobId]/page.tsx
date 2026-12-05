@@ -133,7 +133,7 @@ export default function OilReviewPage() {
             <div className="kv">
               <span>Area</span><b>{formatArea(selected.areaKm2)}</b>
               <span>Length</span><b>{selected.lengthKm.toFixed(1)} km</b>
-              <span>Confidence</span><b title="Sample figure, not a model score">{formatConfidence(selected.meanConfidence)}</b>
+              <span>Confidence</span><b title="Stored figure from the recorded Gulf scene">{formatConfidence(selected.meanConfidence)}</b>
               <span>Centre</span><b>{selected.centroid.lat.toFixed(3)}, {selected.centroid.lon.toFixed(3)}</b>
               <span>Time</span><b>{formatUtc(selected.acquisitionTime)}</b>
             </div>
