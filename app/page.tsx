@@ -35,20 +35,23 @@ export default function HomePage() {
         <summary>About this installation</summary>
         <div className="fold-body">
           <p>
-            Debris video upload runs the live YOLOv8n-seg model on this machine. Oil is sample-only while that model is still in progress.
-            Drift uses a cached demo probability field. One processing job runs at a time.
+            This site plays one recorded case from 18 Mar 2026. Debris, oil, and drift are already finished. Nothing is computed while you watch.
           </p>
         </div>
       </details>
 
       <div className="grid-home home-actions">
-        <Link className="home-link-card" href="/debris">
+        <Link className="home-link-card" href="/debris/job_vid_01">
           <h2>Debris</h2>
-          <p>Upload underwater video and review material tracks.</p>
+          <p>Play the recorded bottle clip and its stored masks.</p>
         </Link>
-        <Link className="home-link-card" href="/oil">
+        <Link className="home-link-card" href="/oil/job_sar_01">
           <h2>Oil</h2>
-          <p>Open a SAR scene and review potential slicks.</p>
+          <p>Open the recorded Gulf scene and its stored slicks.</p>
+        </Link>
+        <Link className="home-link-card" href="/drift/run_01">
+          <h2>Drift</h2>
+          <p>Scrub the stored forward run, 18–25 Mar 2026.</p>
         </Link>
         <Link className="home-link-card" href="/map">
           <h2>Map</h2>

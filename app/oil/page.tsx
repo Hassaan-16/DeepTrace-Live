@@ -115,9 +115,7 @@ export default function OilPage() {
         <summary>Scene requirements and demo notes</summary>
         <div className="fold-body">
           <p>
-            GeoTIFF or TIFF, calibrated backscatter in dB, with a VV band, up to 1 GB. With the FastAPI server and{" "}
-            <code>NEXT_PUBLIC_API_URL</code> set, DeepTrace runs the <strong>single active</strong> oil-slick
-            checkpoint under <code>training/oilslick/active/</code>. Without the API, Gulf demo uses sample slicks only.
+            The Gulf picture and slick outlines for 18 Mar 2026 are already stored. This page does not upload a scene or run a model.
           </p>
           <p>A valid scene needs VV (VH optional), georeferencing or limits you enter, and acquisition time (or a UTC time you supply).</p>
         </div>
@@ -126,22 +124,7 @@ export default function OilPage() {
       <div className="stage-panel">
         <h2>Start a scene</h2>
         <div className="row-actions">
-          <button type="button" className="btn" disabled={busy} onClick={() => void begin({ source: "demo-gulf" })}>
-            Use Gulf demo
-          </button>
-          <label className="btn secondary">
-            Choose a scene
-            <input
-              type="file"
-              accept=".tif,.tiff,.geotiff"
-              style={{ display: "none" }}
-              onChange={(event) => {
-                const file = event.target.files?.[0];
-                event.target.value = "";
-                if (file) void begin({ source: "file", name: file.name, size: file.size, file });
-              }}
-            />
-          </label>
+          <Link className="btn" href="/oil/job_sar_01">Open Gulf scene</Link>
         </div>
         {message ? <p className="err">{message}</p> : null}
 
