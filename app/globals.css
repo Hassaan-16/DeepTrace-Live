@@ -879,6 +879,8 @@ table.data button.linkish {
 .tabs { display: flex; gap: 6px; margin: 8px 0; }
 .tab { background: #ffffff; border: 1px solid var(--line); color: var(--muted); padding: 5px 10px; border-radius: 999px; }
 .tab.on { color: var(--text); border-color: var(--deep); background: rgba(151, 215, 255, 0.3); }
+.scene-still { margin: 12px 0; }
+.scene-still img { display: block; width: 100%; height: auto; border-radius: 8px; }
 .map-note {
   position: absolute;
   z-index: 400;
