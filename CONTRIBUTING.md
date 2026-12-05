@@ -14,12 +14,7 @@ Vercel Production builds the `production` branch. A commit reaches the public si
 
 ## Pull request description
 
-Use the template. CI fails the pull request when any of these sections is empty:
-
-- Summary
-- Visitor-visible result
-- How to verify
-- Out of this branch
+Add a description in your own words. CI only checks that the description has some text. It does not require headings or a fixed layout. The template is a starting point, and empty heading lines alone do not count.
 
 Title form: `feat: <what changed>`.
 
