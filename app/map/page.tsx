@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import Dialog from "@/components/Dialog";
 import MapSlot from "@/components/MapSlot";
-import { deleteDetection, exportDetectionMap, importDetectionMap, listDetections } from "@/lib/api";
+import { deleteDetection, exportDetectionMap, listDetections } from "@/lib/api";
 import { downloadText } from "@/lib/download";
 import { formatConfidence, formatUtc } from "@/lib/format";
 import { haversineKm } from "@/lib/geo";
@@ -64,18 +64,6 @@ export default function DetectionMapPage() {
     downloadText(file.filename, file.body);
     setExportOpen(false);
     setNote(exportFiltered ? "Exported the records that match the current filters." : "Exported every record on the map.");
-  }
-
-  async function onImport(file: File | undefined) {
-    if (!file) return;
-    const text = await file.text();
-    const result = await importDetectionMap(text);
-    if (!result.ok) {
-      setNote(result.reason);
-      return;
-    }
-    if (result.added === 0) setNote("No new records were found.");
-    else setNote(`Added ${result.added}. Skipped ${result.skipped} already on the map.`);
   }
 
   return (
@@ -150,19 +138,6 @@ export default function DetectionMapPage() {
         </div>
         <div className="row-actions">
           <button type="button" className="btn secondary small" onClick={() => setExportOpen(true)}>Export map data</button>
-          <label className="btn secondary small">
-            Import map data
-            <input
-              type="file"
-              accept=".json,.geojson,application/json"
-              style={{ display: "none" }}
-              onChange={(event) => {
-                const file = event.target.files?.[0];
-                event.target.value = "";
-                void onImport(file);
-              }}
-            />
-          </label>
         </div>
         {note ? <p className="meta">{note}</p> : null}
         {rows && rows.length === 0 ? <div className="callout">No detections match these filters.</div> : null}
