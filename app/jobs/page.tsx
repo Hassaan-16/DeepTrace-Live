@@ -14,6 +14,7 @@ export default function JobsPage() {
   const [selectedId, setSelectedId] = useState("job_drift_fail");
   const [log, setLog] = useState<JobLogLine[]>([]);
   const [note, setNote] = useState<string | null>(null);
+  const [replayCount, setReplayCount] = useState<number | null>(null);
 
   useEffect(() => {
     if (rev === 0) return;
@@ -38,6 +39,16 @@ export default function JobsPage() {
       cancel = true;
     };
   }, [rev, selectedId]);
+
+  useEffect(() => {
+    setReplayCount(null);
+  }, [selectedId]);
+
+  useEffect(() => {
+    if (replayCount === null || replayCount >= log.length) return;
+    const timer = window.setTimeout(() => setReplayCount((count) => (count === null ? count : count + 1)), 700);
+    return () => window.clearTimeout(timer);
+  }, [replayCount, log.length]);
 
   if (!jobs) return <div className="pad">Loading jobs…</div>;
   const selected = jobs.find((job) => job.id === selectedId) ?? null;
@@ -160,6 +171,19 @@ export default function JobsPage() {
       {selected ? (
         <section className="card section-gap" style={{ textAlign: "left" }}>
           <h2 className="title-ellipsis" title={selected.title}>Log · {selected.title}</h2>
+          <button
+            type="button"
+            className="btn secondary small"
+            onClick={() => {
+              setReplayCount(0);
+              setNote(null);
+            }}
+          >
+            Replay stored log
+          </button>
+          {replayCount !== null && replayCount >= log.length ? (
+            <p className="meta">Replay finished. Status stays {selected.status}. No new job was created.</p>
+          ) : null}
           {selected.status === "failed" ? (
             <div className="callout bad">
               Failed during {selected.error?.stage ?? "an unknown stage"}.
@@ -171,7 +195,7 @@ export default function JobsPage() {
             <p className="meta">No log lines.</p>
           ) : (
             <ul className="checks">
-              {log.map((line, index) => (
+              {(replayCount === null ? log : log.slice(0, replayCount)).map((line, index) => (
                 <li key={`${line.at}-${index}`}>
                   <span className="meta">{formatUtc(line.at)} · {line.stage}</span>
                   <div>{line.message}</div>
