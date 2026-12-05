@@ -17,20 +17,44 @@ production -- Vercel Production
 - `production` is created from `main` and is updated only by a promotion pull request. The live site is this branch.
 - Feature branches are named `feature/<short-slug>`, one small change each, and are opened against `main` with the pull request template.
 
-The first commit that added these rules landed on `main` before protection was turned on. After that, direct pushes to `main` and `production` are rejected.
+Branch protection is not turned on yet. Keep using pull requests. Direct pushes to `main` and `production` still work until protection is added later.
 
 See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Local app
-
-The Next.js app arrives in `feature/import-next-app`. After that branch is promoted:
 
 ```bash
 npm ci
 npm run dev
 ```
 
-Open http://localhost:3000. Leave `NEXT_PUBLIC_API_URL` unset. Drift, debris, and oil in this deployment are the prepared case, not a live inference call.
+Open http://localhost:3000. Do not set `NEXT_PUBLIC_API_URL`.
+
+## Vercel Hobby
+
+Import `Hassaan-16/DeepTrace-Live` at https://vercel.com/new. Use the Hobby plan.
+
+- Production branch: `production`
+- Leave environment variables empty. Do not set `NEXT_PUBLIC_API_URL`.
+- Pull requests into `main` and `production` get preview deployments.
+- The public URL updates when a promotion pull request from `main` into `production` is merged.
+
+After the project exists, put the production URL here.
+
+## Merge order
+
+Merge each feature into `main`, then merge `main` into `production`, before opening the next feature. The branches are stacked in this order:
+
+1. `feature/import-next-app`
+2. `feature/sample-media`
+3. `feature/freeze-catalog`
+4. `feature/debris-playback`
+5. `feature/oil-scene`
+6. `feature/drift-window`
+7. `feature/remove-live-entry`
+8. `feature/scripted-jobs`
+9. `feature/honest-copy`
+10. `feature/vercel-production`
 
 ## Case window
 
