@@ -47,9 +47,26 @@ jobs:
           print("Pull request description includes the required sections.")
           PY
 
+  typecheck:
+    name: typecheck
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx tsc --noEmit
+
   build:
     name: build
     runs-on: ubuntu-latest
     steps:
-      - name: Placeholder until the Next.js app is imported
-        run: echo "Phase 0 placeholder. feature/import-next-app replaces this job with tsc and next build."
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
