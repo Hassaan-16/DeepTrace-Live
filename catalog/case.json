@@ -1,0 +1,2378 @@
+{
+  "coverage": {
+    "start": "2024-01-01T00:00:00Z",
+    "end": "2026-10-01T00:00:00Z"
+  },
+  "media": {
+    "bottle": "/samples/plastic-bottle.mp4",
+    "bottlePoster": "/samples/plastic-bottle-poster.jpg",
+    "bag": "/samples/plastic-bag.mp4",
+    "gulf": "/samples/gulf-oil.png"
+  },
+  "drift": {
+    "start": "2026-03-18T06:40:00Z",
+    "direction": "forward",
+    "durationDays": 7,
+    "periodLabel": "2026-03-18T06:40:00Z → 2026-03-25T06:40:00.000Z",
+    "frameCount": 8
+  },
+  "jobs": [
+    {
+      "id": "job_vid_01",
+      "type": "video",
+      "status": "completed",
+      "progress": 100,
+      "title": "plastic-bottle.mp4",
+      "createdAt": "2026-10-15T10:24:00Z",
+      "startedAt": "2026-10-15T10:24:05Z",
+      "finishedAt": "2026-10-15T10:30:40Z",
+      "stage": null,
+      "error": null,
+      "filesDeleted": false,
+      "refId": "vid_01",
+      "logs": [
+        {
+          "at": "2026-10-15T10:24:05Z",
+          "stage": "check",
+          "level": "info",
+          "message": "Checked format, size, and duration."
+        },
+        {
+          "at": "2026-10-15T10:26:00Z",
+          "stage": "segment",
+          "level": "info",
+          "message": "Recorded review. This playback does not load weights."
+        },
+        {
+          "at": "2026-10-15T10:30:40Z",
+          "stage": "done",
+          "level": "info",
+          "message": "Completed."
+        }
+      ]
+    },
+    {
+      "id": "job_vid_empty",
+      "type": "video",
+      "status": "completed",
+      "progress": 100,
+      "title": "rov_transect_empty.mp4",
+      "createdAt": "2026-10-15T09:15:00Z",
+      "startedAt": "2026-10-15T09:15:04Z",
+      "finishedAt": "2026-10-15T09:18:10Z",
+      "stage": null,
+      "error": null,
+      "filesDeleted": false,
+      "refId": "vid_empty",
+      "logs": [
+        {
+          "at": "2026-10-15T09:18:10Z",
+          "stage": "done",
+          "level": "info",
+          "message": "Completed. No debris in the sample."
+        }
+      ]
+    },
+    {
+      "id": "job_sar_01",
+      "type": "sar",
+      "status": "completed",
+      "progress": 100,
+      "title": "S1A_IW_GRDH_gulf_demo.tif",
+      "createdAt": "2026-10-15T08:02:00Z",
+      "startedAt": "2026-10-15T08:02:08Z",
+      "finishedAt": "2026-10-15T08:11:00Z",
+      "stage": null,
+      "error": null,
+      "filesDeleted": false,
+      "refId": "scn_01",
+      "logs": [
+        {
+          "at": "2026-10-15T08:11:00Z",
+          "stage": "done",
+          "level": "info",
+          "message": "Completed. Acquisition time was entered by the analyst."
+        }
+      ]
+    },
+    {
+      "id": "job_sar_empty",
+      "type": "sar",
+      "status": "completed",
+      "progress": 100,
+      "title": "S1A_IW_GRDH_clear_demo.tif",
+      "createdAt": "2026-10-15T07:10:00Z",
+      "startedAt": "2026-10-15T07:10:06Z",
+      "finishedAt": "2026-10-15T07:16:40Z",
+      "stage": null,
+      "error": null,
+      "filesDeleted": false,
+      "refId": "scn_empty",
+      "logs": [
+        {
+          "at": "2026-10-15T07:16:40Z",
+          "stage": "done",
+          "level": "info",
+          "message": "Completed. No slicks in the sample."
+        }
+      ]
+    },
+    {
+      "id": "job_drift_01",
+      "type": "drift",
+      "status": "completed",
+      "progress": 100,
+      "title": "Debris drift · bag · forward 7 d",
+      "createdAt": "2026-10-14T18:40:00Z",
+      "startedAt": "2026-10-14T18:40:04Z",
+      "finishedAt": "2026-10-14T18:44:20Z",
+      "stage": null,
+      "error": null,
+      "filesDeleted": false,
+      "refId": "run_01",
+      "logs": [
+        {
+          "at": "2026-10-14T18:44:20Z",
+          "stage": "done",
+          "level": "info",
+          "message": "Completed from the stored 18 Mar 2026 field."
+        }
+      ]
+    },
+    {
+      "id": "job_drift_fail",
+      "type": "drift",
+      "status": "failed",
+      "progress": 36,
+      "title": "Oil drift · slick A · forward 7 d",
+      "createdAt": "2026-10-14T16:05:00Z",
+      "startedAt": "2026-10-14T16:05:02Z",
+      "finishedAt": "2026-10-14T16:06:12Z",
+      "stage": "fetch_wind",
+      "error": {
+        "stage": "fetch_wind",
+        "message": "Stopped while fetching wind. Primary wind source (ECMWF Open Data) does not cover this period, and the backup (ERA5) did not respond within 60 seconds."
+      },
+      "filesDeleted": false,
+      "refId": "",
+      "driftRequest": {
+        "kind": "oil",
+        "slickId": "slk_a",
+        "direction": "forward",
+        "durationDays": 7,
+        "oilType": "Medium crude",
+        "advanced": {
+          "particles": 5000,
+          "releaseRadiusM": 200,
+          "timeStepMin": 15,
+          "horizontalDiffusivity": 1,
+          "windDriftFactor": 0.03,
+          "verticalMixing": 0.1,
+          "outputIntervalMin": 60
+        }
+      },
+      "logs": [
+        {
+          "at": "2026-10-14T16:05:02Z",
+          "stage": "check",
+          "level": "info",
+          "message": "Checked the slick outline and the requested period."
+        },
+        {
+          "at": "2026-10-14T16:05:40Z",
+          "stage": "fetch_currents",
+          "level": "info",
+          "message": "Cached demo currents were available."
+        },
+        {
+          "at": "2026-10-14T16:06:12Z",
+          "stage": "fetch_wind",
+          "level": "error",
+          "message": "Primary wind source (ECMWF Open Data) does not cover this period. Backup wind source (ERA5) did not respond within 60 seconds."
+        }
+      ]
+    },
+    {
+      "id": "job_vid_gone",
+      "type": "video",
+      "status": "failed",
+      "progress": 22,
+      "title": "rov_old_pass.mp4",
+      "createdAt": "2026-10-13T11:20:00Z",
+      "startedAt": "2026-10-13T11:20:04Z",
+      "finishedAt": "2026-10-13T11:21:30Z",
+      "stage": "segment",
+      "error": {
+        "stage": "segment",
+        "message": "Stopped during the segment step. The recorded case has no file for this row."
+      },
+      "filesDeleted": true,
+      "refId": "vid_gone",
+      "logs": [
+        {
+          "at": "2026-10-13T11:20:04Z",
+          "stage": "check",
+          "level": "info",
+          "message": "Checked format, size, and duration."
+        },
+        {
+          "at": "2026-10-13T11:21:30Z",
+          "stage": "segment",
+          "level": "error",
+          "message": "Stopped during the segment step. The recorded case has no file for this row."
+        }
+      ]
+    },
+    {
+      "id": "job_cancel",
+      "type": "video",
+      "status": "cancelled",
+      "progress": 0,
+      "title": "rov_clip_cancelled.mp4",
+      "createdAt": "2026-10-12T08:00:00Z",
+      "startedAt": null,
+      "finishedAt": "2026-10-12T08:04:00Z",
+      "stage": null,
+      "error": null,
+      "filesDeleted": false,
+      "refId": "vid_cancel",
+      "logs": [
+        {
+          "at": "2026-10-12T08:04:00Z",
+          "stage": "cancel",
+          "level": "info",
+          "message": "Cancelled while queued."
+        }
+      ]
+    }
+  ],
+  "videos": [
+    {
+      "id": "vid_01",
+      "jobId": "job_vid_01",
+      "fileName": "plastic-bottle.mp4",
+      "sizeBytes": 917603,
+      "durationSec": 14.048,
+      "sample": "tracks",
+      "mediaPath": "/samples/plastic-bottle.mp4",
+      "posterPath": "/samples/plastic-bottle-poster.jpg"
+    },
+    {
+      "id": "vid_bag",
+      "jobId": "job_drift_01",
+      "fileName": "plastic-bag.mp4",
+      "sizeBytes": 2160692,
+      "durationSec": 25.496,
+      "sample": "tracks",
+      "mediaPath": "/samples/plastic-bag.mp4",
+      "posterPath": null
+    },
+    {
+      "id": "vid_empty",
+      "jobId": "job_vid_empty",
+      "fileName": "rov_transect_empty.mp4",
+      "sizeBytes": 42000000,
+      "durationSec": 90,
+      "sample": "empty",
+      "mediaPath": null,
+      "posterPath": null
+    },
+    {
+      "id": "vid_gone",
+      "jobId": "job_vid_gone",
+      "fileName": "rov_old_pass.mp4",
+      "sizeBytes": 120000000,
+      "durationSec": 400,
+      "sample": "tracks",
+      "mediaPath": null,
+      "posterPath": null
+    },
+    {
+      "id": "vid_cancel",
+      "jobId": "job_cancel",
+      "fileName": "rov_clip_cancelled.mp4",
+      "sizeBytes": 80000000,
+      "durationSec": 180,
+      "sample": "tracks",
+      "mediaPath": null,
+      "posterPath": null
+    }
+  ],
+  "tracks": [
+    {
+      "trackNumber": 12,
+      "className": "bag",
+      "material": "plastic",
+      "mapped": true,
+      "materialOverridden": false,
+      "meanConfidence": 0.81,
+      "frameCount": 42,
+      "startSec": 0.669,
+      "endSec": 4.46,
+      "x": 0.16,
+      "y": 0.4,
+      "w": 0.16,
+      "h": 0.18,
+      "id": "trk_bag",
+      "videoId": "vid_01"
+    },
+    {
+      "trackNumber": 7,
+      "className": "bottle",
+      "material": "fabric",
+      "mapped": true,
+      "materialOverridden": true,
+      "meanConfidence": 0.74,
+      "frameCount": 38,
+      "startSec": 2.23,
+      "endSec": 6.69,
+      "x": 0.4,
+      "y": 0.28,
+      "w": 0.08,
+      "h": 0.22,
+      "id": "trk_bottle",
+      "videoId": "vid_01"
+    },
+    {
+      "trackNumber": 3,
+      "className": "can",
+      "material": "metal",
+      "mapped": true,
+      "materialOverridden": false,
+      "meanConfidence": 0.69,
+      "frameCount": 29,
+      "startSec": 5.017,
+      "endSec": 8.919,
+      "x": 0.62,
+      "y": 0.52,
+      "w": 0.1,
+      "h": 0.12,
+      "id": "trk_can",
+      "videoId": "vid_01"
+    },
+    {
+      "trackNumber": 15,
+      "className": "clothing",
+      "material": "fabric",
+      "mapped": true,
+      "materialOverridden": false,
+      "meanConfidence": 0.62,
+      "frameCount": 22,
+      "startSec": 1.115,
+      "endSec": 3.902,
+      "x": 0.28,
+      "y": 0.62,
+      "w": 0.18,
+      "h": 0.14,
+      "id": "trk_clothing",
+      "videoId": "vid_01"
+    },
+    {
+      "trackNumber": 9,
+      "className": "net",
+      "material": "rope_and_fishing_gear",
+      "mapped": true,
+      "materialOverridden": false,
+      "meanConfidence": 0.77,
+      "frameCount": 51,
+      "startSec": 5.575,
+      "endSec": 11.149,
+      "x": 0.52,
+      "y": 0.2,
+      "w": 0.22,
+      "h": 0.16,
+      "id": "trk_net",
+      "videoId": "vid_01"
+    },
+    {
+      "trackNumber": 21,
+      "className": "branch",
+      "material": "generic",
+      "mapped": true,
+      "materialOverridden": false,
+      "meanConfidence": 0.55,
+      "frameCount": 18,
+      "startSec": 8.362,
+      "endSec": 12.822,
+      "x": 0.72,
+      "y": 0.46,
+      "w": 0.16,
+      "h": 0.08,
+      "id": "trk_branch",
+      "videoId": "vid_01"
+    },
+    {
+      "trackNumber": 4,
+      "className": "fish",
+      "material": null,
+      "mapped": false,
+      "materialOverridden": false,
+      "meanConfidence": 0.88,
+      "frameCount": 40,
+      "startSec": 1.672,
+      "endSec": 6.132,
+      "x": 0.2,
+      "y": 0.18,
+      "w": 0.2,
+      "h": 0.1,
+      "id": "trk_fish",
+      "videoId": "vid_01"
+    },
+    {
+      "trackNumber": 2,
+      "className": "rov",
+      "material": null,
+      "mapped": false,
+      "materialOverridden": false,
+      "meanConfidence": 0.91,
+      "frameCount": 210,
+      "startSec": 0,
+      "endSec": 14.048,
+      "x": 0.06,
+      "y": 0.74,
+      "w": 0.3,
+      "h": 0.16,
+      "id": "trk_rov",
+      "videoId": "vid_01"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "scn_01",
+      "jobId": "job_sar_01",
+      "fileName": "S1A_IW_GRDH_gulf_demo.tif",
+      "sizeBytes": 31346,
+      "sample": "slicks",
+      "locationEnteredManually": false,
+      "timeEnteredManually": true,
+      "bounds": {
+        "north": 29.4,
+        "south": 27.2,
+        "east": -87.6,
+        "west": -90.6
+      },
+      "acquisitionTime": "2026-03-18T14:20:00Z",
+      "imagePath": "/samples/gulf-oil.png"
+    },
+    {
+      "id": "scn_empty",
+      "jobId": "job_sar_empty",
+      "fileName": "S1A_IW_GRDH_clear_demo.tif",
+      "sizeBytes": 140000000,
+      "sample": "empty",
+      "locationEnteredManually": false,
+      "timeEnteredManually": false,
+      "bounds": {
+        "north": 29.4,
+        "south": 27.2,
+        "east": -87.6,
+        "west": -90.6
+      },
+      "acquisitionTime": "2026-03-02T09:10:00Z",
+      "imagePath": null
+    }
+  ],
+  "slicks": [
+    {
+      "id": "slk_a",
+      "sceneId": "scn_01",
+      "areaKm2": 12.4,
+      "lengthKm": 27.6,
+      "meanConfidence": 0.73,
+      "centroid": {
+        "lat": 28.43,
+        "lon": -89.18
+      },
+      "outline": [
+        [
+          28.62,
+          -89.55
+        ],
+        [
+          28.7,
+          -89.05
+        ],
+        [
+          28.48,
+          -88.72
+        ],
+        [
+          28.22,
+          -88.95
+        ],
+        [
+          28.18,
+          -89.4
+        ],
+        [
+          28.4,
+          -89.62
+        ],
+        [
+          28.62,
+          -89.55
+        ]
+      ],
+      "acquisitionTime": "2026-03-18T14:20:00Z",
+      "timeEnteredManually": true,
+      "locationEnteredManually": false
+    },
+    {
+      "id": "slk_b",
+      "sceneId": "scn_01",
+      "areaKm2": 4.1,
+      "lengthKm": 11.2,
+      "meanConfidence": 0.61,
+      "centroid": {
+        "lat": 28.15,
+        "lon": -88.61
+      },
+      "outline": [
+        [
+          28.28,
+          -88.85
+        ],
+        [
+          28.32,
+          -88.45
+        ],
+        [
+          28.12,
+          -88.32
+        ],
+        [
+          27.98,
+          -88.55
+        ],
+        [
+          28.05,
+          -88.9
+        ],
+        [
+          28.28,
+          -88.85
+        ]
+      ],
+      "acquisitionTime": "2026-03-18T14:20:00Z",
+      "timeEnteredManually": true,
+      "locationEnteredManually": false
+    }
+  ],
+  "runs": [
+    {
+      "id": "run_01",
+      "jobId": "job_drift_01",
+      "kind": "debris",
+      "direction": "forward",
+      "durationDays": 7,
+      "label": "Bag · plastic",
+      "material": "plastic",
+      "className": "bag",
+      "oilType": null,
+      "start": {
+        "lat": 36.72,
+        "lon": 134.85
+      },
+      "outline": null,
+      "timeUtc": "2026-03-18T06:40:00Z",
+      "depthM": 40,
+      "timeEnteredManually": true,
+      "locationEnteredManually": true,
+      "advanced": {
+        "particles": 1000,
+        "releaseRadiusM": 200,
+        "timeStepMin": 15,
+        "horizontalDiffusivity": 1,
+        "windDriftFactor": 0,
+        "verticalMixing": 0,
+        "outputIntervalMin": 60
+      },
+      "sources": {
+        "currents": "Copernicus Marine (cached demo)",
+        "wind": null
+      },
+      "periodLabel": "2026-03-18T06:40:00Z → 2026-03-25T06:40:00.000Z",
+      "centerShiftKm": 121,
+      "bearingLabel": "northeast",
+      "endState": {
+        "waterColumn": 0.62,
+        "settled": 0.28,
+        "stranded": 0.1
+      },
+      "oilBudget": null,
+      "incomplete": false,
+      "frames": [
+        {
+          "index": 0,
+          "hours": 0,
+          "cells": [
+            {
+              "south": 36.454,
+              "north": 36.553999999999995,
+              "west": 134.6792,
+              "east": 134.8192,
+              "probability": 0.01
+            },
+            {
+              "south": 36.454,
+              "north": 36.553999999999995,
+              "west": 134.78,
+              "east": 134.92,
+              "probability": 0.0121
+            },
+            {
+              "south": 36.454,
+              "north": 36.553999999999995,
+              "west": 134.8808,
+              "east": 135.02079999999998,
+              "probability": 0.01
+            },
+            {
+              "south": 36.526,
+              "north": 36.626,
+              "west": 134.5784,
+              "east": 134.71839999999997,
+              "probability": 0.0146
+            },
+            {
+              "south": 36.526,
+              "north": 36.626,
+              "west": 134.6792,
+              "east": 134.8192,
+              "probability": 0.0261
+            },
+            {
+              "south": 36.526,
+              "north": 36.626,
+              "west": 134.78,
+              "east": 134.92,
+              "probability": 0.0316
+            },
+            {
+              "south": 36.526,
+              "north": 36.626,
+              "west": 134.8808,
+              "east": 135.02079999999998,
+              "probability": 0.0261
+            },
+            {
+              "south": 36.526,
+              "north": 36.626,
+              "west": 134.98160000000001,
+              "east": 135.1216,
+              "probability": 0.0146
+            },
+            {
+              "south": 36.598,
+              "north": 36.69799999999999,
+              "west": 134.4776,
+              "east": 134.61759999999998,
+              "probability": 0.01
+            },
+            {
+              "south": 36.598,
+              "north": 36.69799999999999,
+              "west": 134.5784,
+              "east": 134.71839999999997,
+              "probability": 0.0261
+            },
+            {
+              "south": 36.598,
+              "north": 36.69799999999999,
+              "west": 134.6792,
+              "east": 134.8192,
+              "probability": 0.0464
+            },
+            {
+              "south": 36.598,
+              "north": 36.69799999999999,
+              "west": 134.78,
+              "east": 134.92,
+              "probability": 0.0562
+            },
+            {
+              "south": 36.598,
+              "north": 36.69799999999999,
+              "west": 134.8808,
+              "east": 135.02079999999998,
+              "probability": 0.0464
+            },
+            {
+              "south": 36.598,
+              "north": 36.69799999999999,
+              "west": 134.98160000000001,
+              "east": 135.1216,
+              "probability": 0.0261
+            },
+            {
+              "south": 36.598,
+              "north": 36.69799999999999,
+              "west": 135.0824,
+              "east": 135.2224,
+              "probability": 0.01
+            },
+            {
+              "south": 36.67,
+              "north": 36.769999999999996,
+              "west": 134.4776,
+              "east": 134.61759999999998,
+              "probability": 0.0121
+            },
+            {
+              "south": 36.67,
+              "north": 36.769999999999996,
+              "west": 134.5784,
+              "east": 134.71839999999997,
+              "probability": 0.0316
+            },
+            {
+              "south": 36.67,
+              "north": 36.769999999999996,
+              "west": 134.6792,
+              "east": 134.8192,
+              "probability": 0.0562
+            },
+            {
+              "south": 36.67,
+              "north": 36.769999999999996,
+              "west": 134.78,
+              "east": 134.92,
+              "probability": 0.0682
+            },
+            {
+              "south": 36.67,
+              "north": 36.769999999999996,
+              "west": 134.8808,
+              "east": 135.02079999999998,
+              "probability": 0.0562
+            },
+            {
+              "south": 36.67,
+              "north": 36.769999999999996,
+              "west": 134.98160000000001,
+              "east": 135.1216,
+              "probability": 0.0316
+            },
+            {
+              "south": 36.67,
+              "north": 36.769999999999996,
+              "west": 135.0824,
+              "east": 135.2224,
+              "probability": 0.0121
+            },
+            {
+              "south": 36.742000000000004,
+              "north": 36.842,
+              "west": 134.4776,
+              "east": 134.61759999999998,
+              "probability": 0.01
+            },
+            {
+              "south": 36.742000000000004,
+              "north": 36.842,
+              "west": 134.5784,
+              "east": 134.71839999999997,
+              "probability": 0.0261
+            },
+            {
+              "south": 36.742000000000004,
+              "north": 36.842,
+              "west": 134.6792,
+              "east": 134.8192,
+              "probability": 0.0464
+            },
+            {
+              "south": 36.742000000000004,
+              "north": 36.842,
+              "west": 134.78,
+              "east": 134.92,
+              "probability": 0.0562
+            },
+            {
+              "south": 36.742000000000004,
+              "north": 36.842,
+              "west": 134.8808,
+              "east": 135.02079999999998,
+              "probability": 0.0464
+            },
+            {
+              "south": 36.742000000000004,
+              "north": 36.842,
+              "west": 134.98160000000001,
+              "east": 135.1216,
+              "probability": 0.0261
+            },
+            {
+              "south": 36.742000000000004,
+              "north": 36.842,
+              "west": 135.0824,
+              "east": 135.2224,
+              "probability": 0.01
+            },
+            {
+              "south": 36.814,
+              "north": 36.913999999999994,
+              "west": 134.5784,
+              "east": 134.71839999999997,
+              "probability": 0.0146
+            },
+            {
+              "south": 36.814,
+              "north": 36.913999999999994,
+              "west": 134.6792,
+              "east": 134.8192,
+              "probability": 0.0261
+            },
+            {
+              "south": 36.814,
+              "north": 36.913999999999994,
+              "west": 134.78,
+              "east": 134.92,
+              "probability": 0.0316
+            },
+            {
+              "south": 36.814,
+              "north": 36.913999999999994,
+              "west": 134.8808,
+              "east": 135.02079999999998,
+              "probability": 0.0261
+            },
+            {
+              "south": 36.814,
+              "north": 36.913999999999994,
+              "west": 134.98160000000001,
+              "east": 135.1216,
+              "probability": 0.0146
+            },
+            {
+              "south": 36.886,
+              "north": 36.986,
+              "west": 134.6792,
+              "east": 134.8192,
+              "probability": 0.01
+            },
+            {
+              "south": 36.886,
+              "north": 36.986,
+              "west": 134.78,
+              "east": 134.92,
+              "probability": 0.0121
+            },
+            {
+              "south": 36.886,
+              "north": 36.986,
+              "west": 134.8808,
+              "east": 135.02079999999998,
+              "probability": 0.01
+            }
+          ],
+          "center": {
+            "lat": 36.72,
+            "lon": 134.85
+          }
+        },
+        {
+          "index": 1,
+          "hours": 24,
+          "cells": [
+            {
+              "south": 36.481120000000004,
+              "north": 36.59912,
+              "west": 134.939,
+              "east": 135.10099999999997,
+              "probability": 0.0131
+            },
+            {
+              "south": 36.56608000000001,
+              "north": 36.68408,
+              "west": 134.70571999999999,
+              "east": 134.86771999999996,
+              "probability": 0.0159
+            },
+            {
+              "south": 36.56608000000001,
+              "north": 36.68408,
+              "west": 134.82236,
+              "east": 134.98435999999998,
+              "probability": 0.0283
+            },
+            {
+              "south": 36.56608000000001,
+              "north": 36.68408,
+              "west": 134.939,
+              "east": 135.10099999999997,
+              "probability": 0.0343
+            },
+            {
+              "south": 36.56608000000001,
+              "north": 36.68408,
+              "west": 135.05563999999998,
+              "east": 135.21763999999996,
+              "probability": 0.0283
+            },
+            {
+              "south": 36.56608000000001,
+              "north": 36.68408,
+              "west": 135.17228,
+              "east": 135.33427999999998,
+              "probability": 0.0159
+            },
+            {
+              "south": 36.65104,
+              "north": 36.76904,
+              "west": 134.70571999999999,
+              "east": 134.86771999999996,
+              "probability": 0.0283
+            },
+            {
+              "south": 36.65104,
+              "north": 36.76904,
+              "west": 134.82236,
+              "east": 134.98435999999998,
+              "probability": 0.0504
+            },
+            {
+              "south": 36.65104,
+              "north": 36.76904,
+              "west": 134.939,
+              "east": 135.10099999999997,
+              "probability": 0.0611
+            },
+            {
+              "south": 36.65104,
+              "north": 36.76904,
+              "west": 135.05563999999998,
+              "east": 135.21763999999996,
+              "probability": 0.0504
+            },
+            {
+              "south": 36.65104,
+              "north": 36.76904,
+              "west": 135.17228,
+              "east": 135.33427999999998,
+              "probability": 0.0283
+            },
+            {
+              "south": 36.736000000000004,
+              "north": 36.854,
+              "west": 134.58908,
+              "east": 134.75107999999997,
+              "probability": 0.0131
+            },
+            {
+              "south": 36.736000000000004,
+              "north": 36.854,
+              "west": 134.70571999999999,
+              "east": 134.86771999999996,
+              "probability": 0.0343
+            },
+            {
+              "south": 36.736000000000004,
+              "north": 36.854,
+              "west": 134.82236,
+              "east": 134.98435999999998,
+              "probability": 0.0611
+            },
+            {
+              "south": 36.736000000000004,
+              "north": 36.854,
+              "west": 134.939,
+              "east": 135.10099999999997,
+              "probability": 0.0741
+            },
+            {
+              "south": 36.736000000000004,
+              "north": 36.854,
+              "west": 135.05563999999998,
+              "east": 135.21763999999996,
+              "probability": 0.0611
+            },
+            {
+              "south": 36.736000000000004,
+              "north": 36.854,
+              "west": 135.17228,
+              "east": 135.33427999999998,
+              "probability": 0.0343
+            },
+            {
+              "south": 36.736000000000004,
+              "north": 36.854,
+              "west": 135.28892,
+              "east": 135.45091999999997,
+              "probability": 0.0131
+            },
+            {
+              "south": 36.82096000000001,
+              "north": 36.93896,
+              "west": 134.70571999999999,
+              "east": 134.86771999999996,
+              "probability": 0.0283
+            },
+            {
+              "south": 36.82096000000001,
+              "north": 36.93896,
+              "west": 134.82236,
+              "east": 134.98435999999998,
+              "probability": 0.0504
+            },
+            {
+              "south": 36.82096000000001,
+              "north": 36.93896,
+              "west": 134.939,
+              "east": 135.10099999999997,
+              "probability": 0.0611
+            },
+            {
+              "south": 36.82096000000001,
+              "north": 36.93896,
+              "west": 135.05563999999998,
+              "east": 135.21763999999996,
+              "probability": 0.0504
+            },
+            {
+              "south": 36.82096000000001,
+              "north": 36.93896,
+              "west": 135.17228,
+              "east": 135.33427999999998,
+              "probability": 0.0283
+            },
+            {
+              "south": 36.90592,
+              "north": 37.02392,
+              "west": 134.70571999999999,
+              "east": 134.86771999999996,
+              "probability": 0.0159
+            },
+            {
+              "south": 36.90592,
+              "north": 37.02392,
+              "west": 134.82236,
+              "east": 134.98435999999998,
+              "probability": 0.0283
+            },
+            {
+              "south": 36.90592,
+              "north": 37.02392,
+              "west": 134.939,
+              "east": 135.10099999999997,
+              "probability": 0.0343
+            },
+            {
+              "south": 36.90592,
+              "north": 37.02392,
+              "west": 135.05563999999998,
+              "east": 135.21763999999996,
+              "probability": 0.0283
+            },
+            {
+              "south": 36.90592,
+              "north": 37.02392,
+              "west": 135.17228,
+              "east": 135.33427999999998,
+              "probability": 0.0159
+            },
+            {
+              "south": 36.990880000000004,
+              "north": 37.10888,
+              "west": 134.939,
+              "east": 135.10099999999997,
+              "probability": 0.0131
+            }
+          ],
+          "center": {
+            "lat": 36.795,
+            "lon": 135.01999999999998
+          }
+        },
+        {
+          "index": 2,
+          "hours": 48,
+          "cells": [
+            {
+              "south": 36.50824,
+              "north": 36.644239999999996,
+              "west": 135.09799999999998,
+              "east": 135.282,
+              "probability": 0.0131
+            },
+            {
+              "south": 36.60616,
+              "north": 36.74216,
+              "west": 134.83303999999998,
+              "east": 135.01704,
+              "probability": 0.0159
+            },
+            {
+              "south": 36.60616,
+              "north": 36.74216,
+              "west": 134.96552,
+              "east": 135.14952000000002,
+              "probability": 0.0283
+            },
+            {
+              "south": 36.60616,
+              "north": 36.74216,
+              "west": 135.09799999999998,
+              "east": 135.282,
+              "probability": 0.0343
+            },
+            {
+              "south": 36.60616,
+              "north": 36.74216,
+              "west": 135.23047999999997,
+              "east": 135.41448,
+              "probability": 0.0283
+            },
+            {
+              "south": 36.60616,
+              "north": 36.74216,
+              "west": 135.36296,
+              "east": 135.54696,
+              "probability": 0.0159
+            },
+            {
+              "south": 36.70408,
+              "north": 36.84007999999999,
+              "west": 134.83303999999998,
+              "east": 135.01704,
+              "probability": 0.0283
+            },
+            {
+              "south": 36.70408,
+              "north": 36.84007999999999,
+              "west": 134.96552,
+              "east": 135.14952000000002,
+              "probability": 0.0504
+            },
+            {
+              "south": 36.70408,
+              "north": 36.84007999999999,
+              "west": 135.09799999999998,
+              "east": 135.282,
+              "probability": 0.0611
+            },
+            {
+              "south": 36.70408,
+              "north": 36.84007999999999,
+              "west": 135.23047999999997,
+              "east": 135.41448,
+              "probability": 0.0504
+            },
+            {
+              "south": 36.70408,
+              "north": 36.84007999999999,
+              "west": 135.36296,
+              "east": 135.54696,
+              "probability": 0.0283
+            },
+            {
+              "south": 36.802,
+              "north": 36.937999999999995,
+              "west": 134.70056,
+              "east": 134.88456000000002,
+              "probability": 0.0131
+            },
+            {
+              "south": 36.802,
+              "north": 36.937999999999995,
+              "west": 134.83303999999998,
+              "east": 135.01704,
+              "probability": 0.0343
+            },
+            {
+              "south": 36.802,
+              "north": 36.937999999999995,
+              "west": 134.96552,
+              "east": 135.14952000000002,
+              "probability": 0.0611
+            },
+            {
+              "south": 36.802,
+              "north": 36.937999999999995,
+              "west": 135.09799999999998,
+              "east": 135.282,
+              "probability": 0.0741
+            },
+            {
+              "south": 36.802,
+              "north": 36.937999999999995,
+              "west": 135.23047999999997,
+              "east": 135.41448,
+              "probability": 0.0611
+            },
+            {
+              "south": 36.802,
+              "north": 36.937999999999995,
+              "west": 135.36296,
+              "east": 135.54696,
+              "probability": 0.0343
+            },
+            {
+              "south": 36.802,
+              "north": 36.937999999999995,
+              "west": 135.49543999999997,
+              "east": 135.67944,
+              "probability": 0.0131
+            },
+            {
+              "south": 36.89992,
+              "north": 37.03592,
+              "west": 134.83303999999998,
+              "east": 135.01704,
+              "probability": 0.0283
+            },
+            {
+              "south": 36.89992,
+              "north": 37.03592,
+              "west": 134.96552,
+              "east": 135.14952000000002,
+              "probability": 0.0504
+            },
+            {
+              "south": 36.89992,
+              "north": 37.03592,
+              "west": 135.09799999999998,
+              "east": 135.282,
+              "probability": 0.0611
+            },
+            {
+              "south": 36.89992,
+              "north": 37.03592,
+              "west": 135.23047999999997,
+              "east": 135.41448,
+              "probability": 0.0504
+            },
+            {
+              "south": 36.89992,
+              "north": 37.03592,
+              "west": 135.36296,
+              "east": 135.54696,
+              "probability": 0.0283
+            },
+            {
+              "south": 36.99784,
+              "north": 37.13383999999999,
+              "west": 134.83303999999998,
+              "east": 135.01704,
+              "probability": 0.0159
+            },
+            {
+              "south": 36.99784,
+              "north": 37.13383999999999,
+              "west": 134.96552,
+              "east": 135.14952000000002,
+              "probability": 0.0283
+            },
+            {
+              "south": 36.99784,
+              "north": 37.13383999999999,
+              "west": 135.09799999999998,
+              "east": 135.282,
+              "probability": 0.0343
+            },
+            {
+              "south": 36.99784,
+              "north": 37.13383999999999,
+              "west": 135.23047999999997,
+              "east": 135.41448,
+              "probability": 0.0283
+            },
+            {
+              "south": 36.99784,
+              "north": 37.13383999999999,
+              "west": 135.36296,
+              "east": 135.54696,
+              "probability": 0.0159
+            },
+            {
+              "south": 37.09576,
+              "north": 37.231759999999994,
+              "west": 135.09799999999998,
+              "east": 135.282,
+              "probability": 0.0131
+            }
+          ],
+          "center": {
+            "lat": 36.87,
+            "lon": 135.19
+          }
+        },
+        {
+          "index": 3,
+          "hours": 72,
+          "cells": [
+            {
+              "south": 36.535360000000004,
+              "north": 36.68936,
+              "west": 135.25699999999998,
+              "east": 135.463,
+              "probability": 0.0131
+            },
+            {
+              "south": 36.64624,
+              "north": 36.800239999999995,
+              "west": 134.96035999999998,
+              "east": 135.16636,
+              "probability": 0.0159
+            },
+            {
+              "south": 36.64624,
+              "north": 36.800239999999995,
+              "west": 135.10867999999996,
+              "east": 135.31467999999998,
+              "probability": 0.0283
+            },
+            {
+              "south": 36.64624,
+              "north": 36.800239999999995,
+              "west": 135.25699999999998,
+              "east": 135.463,
+              "probability": 0.0343
+            },
+            {
+              "south": 36.64624,
+              "north": 36.800239999999995,
+              "west": 135.40532,
+              "east": 135.61132,
+              "probability": 0.0283
+            },
+            {
+              "south": 36.64624,
+              "north": 36.800239999999995,
+              "west": 135.55363999999997,
+              "east": 135.75964,
+              "probability": 0.0159
+            },
+            {
+              "south": 36.75712,
+              "north": 36.91112,
+              "west": 134.96035999999998,
+              "east": 135.16636,
+              "probability": 0.0283
+            },
+            {
+              "south": 36.75712,
+              "north": 36.91112,
+              "west": 135.10867999999996,
+              "east": 135.31467999999998,
+              "probability": 0.0504
+            },
+            {
+              "south": 36.75712,
+              "north": 36.91112,
+              "west": 135.25699999999998,
+              "east": 135.463,
+              "probability": 0.0611
+            },
+            {
+              "south": 36.75712,
+              "north": 36.91112,
+              "west": 135.40532,
+              "east": 135.61132,
+              "probability": 0.0504
+            },
+            {
+              "south": 36.75712,
+              "north": 36.91112,
+              "west": 135.55363999999997,
+              "east": 135.75964,
+              "probability": 0.0283
+            },
+            {
+              "south": 36.868,
+              "north": 37.022,
+              "west": 134.81203999999997,
+              "east": 135.01803999999998,
+              "probability": 0.0131
+            },
+            {
+              "south": 36.868,
+              "north": 37.022,
+              "west": 134.96035999999998,
+              "east": 135.16636,
+              "probability": 0.0343
+            },
+            {
+              "south": 36.868,
+              "north": 37.022,
+              "west": 135.10867999999996,
+              "east": 135.31467999999998,
+              "probability": 0.0611
+            },
+            {
+              "south": 36.868,
+              "north": 37.022,
+              "west": 135.25699999999998,
+              "east": 135.463,
+              "probability": 0.0741
+            },
+            {
+              "south": 36.868,
+              "north": 37.022,
+              "west": 135.40532,
+              "east": 135.61132,
+              "probability": 0.0611
+            },
+            {
+              "south": 36.868,
+              "north": 37.022,
+              "west": 135.55363999999997,
+              "east": 135.75964,
+              "probability": 0.0343
+            },
+            {
+              "south": 36.868,
+              "north": 37.022,
+              "west": 135.70195999999999,
+              "east": 135.90796,
+              "probability": 0.0131
+            },
+            {
+              "south": 36.978880000000004,
+              "north": 37.13288,
+              "west": 134.96035999999998,
+              "east": 135.16636,
+              "probability": 0.0283
+            },
+            {
+              "south": 36.978880000000004,
+              "north": 37.13288,
+              "west": 135.10867999999996,
+              "east": 135.31467999999998,
+              "probability": 0.0504
+            },
+            {
+              "south": 36.978880000000004,
+              "north": 37.13288,
+              "west": 135.25699999999998,
+              "east": 135.463,
+              "probability": 0.0611
+            },
+            {
+              "south": 36.978880000000004,
+              "north": 37.13288,
+              "west": 135.40532,
+              "east": 135.61132,
+              "probability": 0.0504
+            },
+            {
+              "south": 36.978880000000004,
+              "north": 37.13288,
+              "west": 135.55363999999997,
+              "east": 135.75964,
+              "probability": 0.0283
+            },
+            {
+              "south": 37.089760000000005,
+              "north": 37.24376,
+              "west": 134.96035999999998,
+              "east": 135.16636,
+              "probability": 0.0159
+            },
+            {
+              "south": 37.089760000000005,
+              "north": 37.24376,
+              "west": 135.10867999999996,
+              "east": 135.31467999999998,
+              "probability": 0.0283
+            },
+            {
+              "south": 37.089760000000005,
+              "north": 37.24376,
+              "west": 135.25699999999998,
+              "east": 135.463,
+              "probability": 0.0343
+            },
+            {
+              "south": 37.089760000000005,
+              "north": 37.24376,
+              "west": 135.40532,
+              "east": 135.61132,
+              "probability": 0.0283
+            },
+            {
+              "south": 37.089760000000005,
+              "north": 37.24376,
+              "west": 135.55363999999997,
+              "east": 135.75964,
+              "probability": 0.0159
+            },
+            {
+              "south": 37.20064,
+              "north": 37.354639999999996,
+              "west": 135.25699999999998,
+              "east": 135.463,
+              "probability": 0.0131
+            }
+          ],
+          "center": {
+            "lat": 36.945,
+            "lon": 135.35999999999999
+          }
+        },
+        {
+          "index": 4,
+          "hours": 96,
+          "cells": [
+            {
+              "south": 36.686319999999995,
+              "north": 36.85831999999999,
+              "west": 135.08768,
+              "east": 135.31568000000001,
+              "probability": 0.0168
+            },
+            {
+              "south": 36.686319999999995,
+              "north": 36.85831999999999,
+              "west": 135.25184,
+              "east": 135.47984,
+              "probability": 0.0299
+            },
+            {
+              "south": 36.686319999999995,
+              "north": 36.85831999999999,
+              "west": 135.416,
+              "east": 135.644,
+              "probability": 0.0362
+            },
+            {
+              "south": 36.686319999999995,
+              "north": 36.85831999999999,
+              "west": 135.58016,
+              "east": 135.80816000000002,
+              "probability": 0.0299
+            },
+            {
+              "south": 36.686319999999995,
+              "north": 36.85831999999999,
+              "west": 135.74432,
+              "east": 135.97232,
+              "probability": 0.0168
+            },
+            {
+              "south": 36.810159999999996,
+              "north": 36.98215999999999,
+              "west": 135.08768,
+              "east": 135.31568000000001,
+              "probability": 0.0299
+            },
+            {
+              "south": 36.810159999999996,
+              "north": 36.98215999999999,
+              "west": 135.25184,
+              "east": 135.47984,
+              "probability": 0.0532
+            },
+            {
+              "south": 36.810159999999996,
+              "north": 36.98215999999999,
+              "west": 135.416,
+              "east": 135.644,
+              "probability": 0.0645
+            },
+            {
+              "south": 36.810159999999996,
+              "north": 36.98215999999999,
+              "west": 135.58016,
+              "east": 135.80816000000002,
+              "probability": 0.0532
+            },
+            {
+              "south": 36.810159999999996,
+              "north": 36.98215999999999,
+              "west": 135.74432,
+              "east": 135.97232,
+              "probability": 0.0299
+            },
+            {
+              "south": 36.934,
+              "north": 37.105999999999995,
+              "west": 135.08768,
+              "east": 135.31568000000001,
+              "probability": 0.0362
+            },
+            {
+              "south": 36.934,
+              "north": 37.105999999999995,
+              "west": 135.25184,
+              "east": 135.47984,
+              "probability": 0.0645
+            },
+            {
+              "south": 36.934,
+              "north": 37.105999999999995,
+              "west": 135.416,
+              "east": 135.644,
+              "probability": 0.0782
+            },
+            {
+              "south": 36.934,
+              "north": 37.105999999999995,
+              "west": 135.58016,
+              "east": 135.80816000000002,
+              "probability": 0.0645
+            },
+            {
+              "south": 36.934,
+              "north": 37.105999999999995,
+              "west": 135.74432,
+              "east": 135.97232,
+              "probability": 0.0362
+            },
+            {
+              "south": 37.05784,
+              "north": 37.229839999999996,
+              "west": 135.08768,
+              "east": 135.31568000000001,
+              "probability": 0.0299
+            },
+            {
+              "south": 37.05784,
+              "north": 37.229839999999996,
+              "west": 135.25184,
+              "east": 135.47984,
+              "probability": 0.0532
+            },
+            {
+              "south": 37.05784,
+              "north": 37.229839999999996,
+              "west": 135.416,
+              "east": 135.644,
+              "probability": 0.0645
+            },
+            {
+              "south": 37.05784,
+              "north": 37.229839999999996,
+              "west": 135.58016,
+              "east": 135.80816000000002,
+              "probability": 0.0532
+            },
+            {
+              "south": 37.05784,
+              "north": 37.229839999999996,
+              "west": 135.74432,
+              "east": 135.97232,
+              "probability": 0.0299
+            },
+            {
+              "south": 37.18168,
+              "north": 37.35368,
+              "west": 135.08768,
+              "east": 135.31568000000001,
+              "probability": 0.0168
+            },
+            {
+              "south": 37.18168,
+              "north": 37.35368,
+              "west": 135.25184,
+              "east": 135.47984,
+              "probability": 0.0299
+            },
+            {
+              "south": 37.18168,
+              "north": 37.35368,
+              "west": 135.416,
+              "east": 135.644,
+              "probability": 0.0362
+            },
+            {
+              "south": 37.18168,
+              "north": 37.35368,
+              "west": 135.58016,
+              "east": 135.80816000000002,
+              "probability": 0.0299
+            },
+            {
+              "south": 37.18168,
+              "north": 37.35368,
+              "west": 135.74432,
+              "east": 135.97232,
+              "probability": 0.0168
+            }
+          ],
+          "center": {
+            "lat": 37.019999999999996,
+            "lon": 135.53
+          }
+        },
+        {
+          "index": 5,
+          "hours": 120,
+          "cells": [
+            {
+              "south": 36.7264,
+              "north": 36.916399999999996,
+              "west": 135.21499999999997,
+              "east": 135.46499999999997,
+              "probability": 0.0168
+            },
+            {
+              "south": 36.7264,
+              "north": 36.916399999999996,
+              "west": 135.39499999999998,
+              "east": 135.64499999999998,
+              "probability": 0.0299
+            },
+            {
+              "south": 36.7264,
+              "north": 36.916399999999996,
+              "west": 135.575,
+              "east": 135.825,
+              "probability": 0.0362
+            },
+            {
+              "south": 36.7264,
+              "north": 36.916399999999996,
+              "west": 135.755,
+              "east": 136.005,
+              "probability": 0.0299
+            },
+            {
+              "south": 36.7264,
+              "north": 36.916399999999996,
+              "west": 135.935,
+              "east": 136.185,
+              "probability": 0.0168
+            },
+            {
+              "south": 36.8632,
+              "north": 37.0532,
+              "west": 135.21499999999997,
+              "east": 135.46499999999997,
+              "probability": 0.0299
+            },
+            {
+              "south": 36.8632,
+              "north": 37.0532,
+              "west": 135.39499999999998,
+              "east": 135.64499999999998,
+              "probability": 0.0532
+            },
+            {
+              "south": 36.8632,
+              "north": 37.0532,
+              "west": 135.575,
+              "east": 135.825,
+              "probability": 0.0645
+            },
+            {
+              "south": 36.8632,
+              "north": 37.0532,
+              "west": 135.755,
+              "east": 136.005,
+              "probability": 0.0532
+            },
+            {
+              "south": 36.8632,
+              "north": 37.0532,
+              "west": 135.935,
+              "east": 136.185,
+              "probability": 0.0299
+            },
+            {
+              "south": 37,
+              "north": 37.19,
+              "west": 135.21499999999997,
+              "east": 135.46499999999997,
+              "probability": 0.0362
+            },
+            {
+              "south": 37,
+              "north": 37.19,
+              "west": 135.39499999999998,
+              "east": 135.64499999999998,
+              "probability": 0.0645
+            },
+            {
+              "south": 37,
+              "north": 37.19,
+              "west": 135.575,
+              "east": 135.825,
+              "probability": 0.0782
+            },
+            {
+              "south": 37,
+              "north": 37.19,
+              "west": 135.755,
+              "east": 136.005,
+              "probability": 0.0645
+            },
+            {
+              "south": 37,
+              "north": 37.19,
+              "west": 135.935,
+              "east": 136.185,
+              "probability": 0.0362
+            },
+            {
+              "south": 37.1368,
+              "north": 37.3268,
+              "west": 135.21499999999997,
+              "east": 135.46499999999997,
+              "probability": 0.0299
+            },
+            {
+              "south": 37.1368,
+              "north": 37.3268,
+              "west": 135.39499999999998,
+              "east": 135.64499999999998,
+              "probability": 0.0532
+            },
+            {
+              "south": 37.1368,
+              "north": 37.3268,
+              "west": 135.575,
+              "east": 135.825,
+              "probability": 0.0645
+            },
+            {
+              "south": 37.1368,
+              "north": 37.3268,
+              "west": 135.755,
+              "east": 136.005,
+              "probability": 0.0532
+            },
+            {
+              "south": 37.1368,
+              "north": 37.3268,
+              "west": 135.935,
+              "east": 136.185,
+              "probability": 0.0299
+            },
+            {
+              "south": 37.2736,
+              "north": 37.4636,
+              "west": 135.21499999999997,
+              "east": 135.46499999999997,
+              "probability": 0.0168
+            },
+            {
+              "south": 37.2736,
+              "north": 37.4636,
+              "west": 135.39499999999998,
+              "east": 135.64499999999998,
+              "probability": 0.0299
+            },
+            {
+              "south": 37.2736,
+              "north": 37.4636,
+              "west": 135.575,
+              "east": 135.825,
+              "probability": 0.0362
+            },
+            {
+              "south": 37.2736,
+              "north": 37.4636,
+              "west": 135.755,
+              "east": 136.005,
+              "probability": 0.0299
+            },
+            {
+              "south": 37.2736,
+              "north": 37.4636,
+              "west": 135.935,
+              "east": 136.185,
+              "probability": 0.0168
+            }
+          ],
+          "center": {
+            "lat": 37.095,
+            "lon": 135.7
+          }
+        },
+        {
+          "index": 6,
+          "hours": 144,
+          "cells": [
+            {
+              "south": 36.76648,
+              "north": 36.97448,
+              "west": 135.34232,
+              "east": 135.61432,
+              "probability": 0.0168
+            },
+            {
+              "south": 36.76648,
+              "north": 36.97448,
+              "west": 135.53816,
+              "east": 135.81016,
+              "probability": 0.0299
+            },
+            {
+              "south": 36.76648,
+              "north": 36.97448,
+              "west": 135.734,
+              "east": 136.006,
+              "probability": 0.0362
+            },
+            {
+              "south": 36.76648,
+              "north": 36.97448,
+              "west": 135.92984,
+              "east": 136.20184,
+              "probability": 0.0299
+            },
+            {
+              "south": 36.76648,
+              "north": 36.97448,
+              "west": 136.12568000000002,
+              "east": 136.39768,
+              "probability": 0.0168
+            },
+            {
+              "south": 36.91624,
+              "north": 37.12424,
+              "west": 135.34232,
+              "east": 135.61432,
+              "probability": 0.0299
+            },
+            {
+              "south": 36.91624,
+              "north": 37.12424,
+              "west": 135.53816,
+              "east": 135.81016,
+              "probability": 0.0532
+            },
+            {
+              "south": 36.91624,
+              "north": 37.12424,
+              "west": 135.734,
+              "east": 136.006,
+              "probability": 0.0645
+            },
+            {
+              "south": 36.91624,
+              "north": 37.12424,
+              "west": 135.92984,
+              "east": 136.20184,
+              "probability": 0.0532
+            },
+            {
+              "south": 36.91624,
+              "north": 37.12424,
+              "west": 136.12568000000002,
+              "east": 136.39768,
+              "probability": 0.0299
+            },
+            {
+              "south": 37.066,
+              "north": 37.274,
+              "west": 135.34232,
+              "east": 135.61432,
+              "probability": 0.0362
+            },
+            {
+              "south": 37.066,
+              "north": 37.274,
+              "west": 135.53816,
+              "east": 135.81016,
+              "probability": 0.0645
+            },
+            {
+              "south": 37.066,
+              "north": 37.274,
+              "west": 135.734,
+              "east": 136.006,
+              "probability": 0.0782
+            },
+            {
+              "south": 37.066,
+              "north": 37.274,
+              "west": 135.92984,
+              "east": 136.20184,
+              "probability": 0.0645
+            },
+            {
+              "south": 37.066,
+              "north": 37.274,
+              "west": 136.12568000000002,
+              "east": 136.39768,
+              "probability": 0.0362
+            },
+            {
+              "south": 37.21576,
+              "north": 37.42376,
+              "west": 135.34232,
+              "east": 135.61432,
+              "probability": 0.0299
+            },
+            {
+              "south": 37.21576,
+              "north": 37.42376,
+              "west": 135.53816,
+              "east": 135.81016,
+              "probability": 0.0532
+            },
+            {
+              "south": 37.21576,
+              "north": 37.42376,
+              "west": 135.734,
+              "east": 136.006,
+              "probability": 0.0645
+            },
+            {
+              "south": 37.21576,
+              "north": 37.42376,
+              "west": 135.92984,
+              "east": 136.20184,
+              "probability": 0.0532
+            },
+            {
+              "south": 37.21576,
+              "north": 37.42376,
+              "west": 136.12568000000002,
+              "east": 136.39768,
+              "probability": 0.0299
+            },
+            {
+              "south": 37.365520000000004,
+              "north": 37.57352,
+              "west": 135.34232,
+              "east": 135.61432,
+              "probability": 0.0168
+            },
+            {
+              "south": 37.365520000000004,
+              "north": 37.57352,
+              "west": 135.53816,
+              "east": 135.81016,
+              "probability": 0.0299
+            },
+            {
+              "south": 37.365520000000004,
+              "north": 37.57352,
+              "west": 135.734,
+              "east": 136.006,
+              "probability": 0.0362
+            },
+            {
+              "south": 37.365520000000004,
+              "north": 37.57352,
+              "west": 135.92984,
+              "east": 136.20184,
+              "probability": 0.0299
+            },
+            {
+              "south": 37.365520000000004,
+              "north": 37.57352,
+              "west": 136.12568000000002,
+              "east": 136.39768,
+              "probability": 0.0168
+            }
+          ],
+          "center": {
+            "lat": 37.17,
+            "lon": 135.87
+          }
+        },
+        {
+          "index": 7,
+          "hours": 168,
+          "cells": [
+            {
+              "south": 36.80656,
+              "north": 37.03256,
+              "west": 135.68132,
+              "east": 135.97531999999998,
+              "probability": 0.032
+            },
+            {
+              "south": 36.80656,
+              "north": 37.03256,
+              "west": 135.893,
+              "east": 136.18699999999998,
+              "probability": 0.0388
+            },
+            {
+              "south": 36.80656,
+              "north": 37.03256,
+              "west": 136.10468,
+              "east": 136.39867999999998,
+              "probability": 0.032
+            },
+            {
+              "south": 36.96928,
+              "north": 37.19528,
+              "west": 135.46964,
+              "east": 135.76363999999998,
+              "probability": 0.032
+            },
+            {
+              "south": 36.96928,
+              "north": 37.19528,
+              "west": 135.68132,
+              "east": 135.97531999999998,
+              "probability": 0.057
+            },
+            {
+              "south": 36.96928,
+              "north": 37.19528,
+              "west": 135.893,
+              "east": 136.18699999999998,
+              "probability": 0.0691
+            },
+            {
+              "south": 36.96928,
+              "north": 37.19528,
+              "west": 136.10468,
+              "east": 136.39867999999998,
+              "probability": 0.057
+            },
+            {
+              "south": 36.96928,
+              "north": 37.19528,
+              "west": 136.31636,
+              "east": 136.61036,
+              "probability": 0.032
+            },
+            {
+              "south": 37.132,
+              "north": 37.358,
+              "west": 135.46964,
+              "east": 135.76363999999998,
+              "probability": 0.0388
+            },
+            {
+              "south": 37.132,
+              "north": 37.358,
+              "west": 135.68132,
+              "east": 135.97531999999998,
+              "probability": 0.0691
+            },
+            {
+              "south": 37.132,
+              "north": 37.358,
+              "west": 135.893,
+              "east": 136.18699999999998,
+              "probability": 0.0838
+            },
+            {
+              "south": 37.132,
+              "north": 37.358,
+              "west": 136.10468,
+              "east": 136.39867999999998,
+              "probability": 0.0691
+            },
+            {
+              "south": 37.132,
+              "north": 37.358,
+              "west": 136.31636,
+              "east": 136.61036,
+              "probability": 0.0388
+            },
+            {
+              "south": 37.29472,
+              "north": 37.52072,
+              "west": 135.46964,
+              "east": 135.76363999999998,
+              "probability": 0.032
+            },
+            {
+              "south": 37.29472,
+              "north": 37.52072,
+              "west": 135.68132,
+              "east": 135.97531999999998,
+              "probability": 0.057
+            },
+            {
+              "south": 37.29472,
+              "north": 37.52072,
+              "west": 135.893,
+              "east": 136.18699999999998,
+              "probability": 0.0691
+            },
+            {
+              "south": 37.29472,
+              "north": 37.52072,
+              "west": 136.10468,
+              "east": 136.39867999999998,
+              "probability": 0.057
+            },
+            {
+              "south": 37.29472,
+              "north": 37.52072,
+              "west": 136.31636,
+              "east": 136.61036,
+              "probability": 0.032
+            },
+            {
+              "south": 37.45744,
+              "north": 37.68344,
+              "west": 135.68132,
+              "east": 135.97531999999998,
+              "probability": 0.032
+            },
+            {
+              "south": 37.45744,
+              "north": 37.68344,
+              "west": 135.893,
+              "east": 136.18699999999998,
+              "probability": 0.0388
+            },
+            {
+              "south": 37.45744,
+              "north": 37.68344,
+              "west": 136.10468,
+              "east": 136.39867999999998,
+              "probability": 0.032
+            }
+          ],
+          "center": {
+            "lat": 37.245,
+            "lon": 136.04
+          }
+        }
+      ],
+      "origin50": null,
+      "origin90": null,
+      "request": {
+        "kind": "debris",
+        "trackId": "trk_bag",
+        "direction": "forward",
+        "durationDays": 7,
+        "lat": 36.72,
+        "lon": 134.85,
+        "timeUtc": "2026-03-18T06:40:00Z",
+        "depthM": 40,
+        "advanced": {
+          "particles": 1000,
+          "releaseRadiusM": 200,
+          "timeStepMin": 15,
+          "horizontalDiffusivity": 1,
+          "windDriftFactor": 0,
+          "verticalMixing": 0,
+          "outputIntervalMin": 60
+        }
+      }
+    }
+  ],
+  "detections": [
+    {
+      "id": "det_bag",
+      "type": "debris",
+      "classOrMaterial": "bag",
+      "material": "plastic",
+      "lat": 36.72,
+      "lon": 134.85,
+      "depthM": 40,
+      "outline": null,
+      "time": "2026-03-18T06:40:00Z",
+      "confidence": 0.81,
+      "note": "Sample sighting from the transect review.",
+      "installation": "DeepTrace Lab",
+      "imported": false
+    },
+    {
+      "id": "det_net",
+      "type": "debris",
+      "classOrMaterial": "net",
+      "material": "rope_and_fishing_gear",
+      "lat": 36.4,
+      "lon": 135.1,
+      "depthM": 25,
+      "outline": null,
+      "time": "2026-03-18T07:05:00Z",
+      "confidence": 0.77,
+      "note": "",
+      "installation": "DeepTrace Lab",
+      "imported": false
+    },
+    {
+      "id": "det_can_import",
+      "type": "debris",
+      "classOrMaterial": "can",
+      "material": "metal",
+      "lat": 37.15,
+      "lon": 134.2,
+      "depthM": 12,
+      "outline": null,
+      "time": "2026-02-02T11:00:00Z",
+      "confidence": 0.66,
+      "note": "Brought in from another installation.",
+      "installation": "Harbour Lab",
+      "imported": true
+    },
+    {
+      "id": "det_slick",
+      "type": "oil",
+      "classOrMaterial": "potential slick",
+      "material": null,
+      "lat": 28.43,
+      "lon": -89.18,
+      "depthM": null,
+      "outline": [
+        [
+          28.62,
+          -89.55
+        ],
+        [
+          28.7,
+          -89.05
+        ],
+        [
+          28.48,
+          -88.72
+        ],
+        [
+          28.22,
+          -88.95
+        ],
+        [
+          28.18,
+          -89.4
+        ],
+        [
+          28.4,
+          -89.62
+        ],
+        [
+          28.62,
+          -89.55
+        ]
+      ],
+      "time": "2026-03-18T14:20:00Z",
+      "confidence": 0.73,
+      "note": "Time entered by the analyst.",
+      "installation": "DeepTrace Lab",
+      "imported": false
+    }
+  ],
+  "pending": [],
+  "settings": {
+    "installationName": "DeepTrace Lab",
+    "sources": [
+      {
+        "id": "src_cur_p",
+        "role": "primary_currents",
+        "name": "Copernicus Marine",
+        "status": "ok",
+        "statusDetail": "Stored case catalogue. No live download.",
+        "passwordSaved": false
+      },
+      {
+        "id": "src_cur_b",
+        "role": "backup_currents",
+        "name": "HYCOM",
+        "status": "untested",
+        "statusDetail": "Not used in this recorded case.",
+        "passwordSaved": false
+      },
+      {
+        "id": "src_wnd_p",
+        "role": "primary_wind",
+        "name": "ECMWF Open Data",
+        "status": "untested",
+        "statusDetail": "Not used in this recorded case.",
+        "passwordSaved": false
+      },
+      {
+        "id": "src_wnd_b",
+        "role": "backup_wind",
+        "name": "ERA5 (Climate Data Store)",
+        "status": "untested",
+        "statusDetail": "Not used in this recorded case.",
+        "passwordSaved": false
+      }
+    ]
+  }
+}
