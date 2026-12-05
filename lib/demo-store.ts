@@ -30,7 +30,7 @@ import type {
 } from "./types";
 import { validateSceneFile, validateVideoFile } from "./uploads";
 
-const KEY = "deeptrace.demo.v1";
+const KEY = "deeptrace.demo.v2";
 const DEMO_MS = 7000;
 
 const STAGES: Record<JobType, { at: number; id: string; message: string }[]> = {

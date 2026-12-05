@@ -50,6 +50,9 @@ export interface VideoRecord {
   sample: "tracks" | "empty";
   /** True when the tracks came from the local YOLOv8 checkpoint, not the sample store. */
   modelBacked?: boolean;
+  /** Bundled file under public/, used by the recorded case. */
+  mediaPath?: string | null;
+  posterPath?: string | null;
 }
 
 export interface Track {
@@ -91,6 +94,8 @@ export interface SceneRecord {
   bounds: Bounds | null;
   acquisitionTime: string | null;
   modelBacked?: boolean;
+  /** Bundled picture for the recorded Gulf scene. */
+  imagePath?: string | null;
 }
 
 export interface Slick {
