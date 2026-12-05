@@ -171,7 +171,7 @@ export default function SettingsPage() {
         })}
       </section>
       <p className="foot-note">
-        DeepTrace has no login. It is meant to be opened only on the computer where it is installed.
+        This public site plays the recorded 18 Mar 2026 case. Restore puts that case back, including the bottle masks.
         A name containing “timeout” fails the demo connection test. No password is stored in the page after you save.
       </p>
       <button
@@ -182,7 +182,7 @@ export default function SettingsPage() {
           window.location.reload();
         }}
       >
-        Restore demo sample data
+        Restore recorded case
       </button>
     </div>
   );

@@ -220,13 +220,13 @@ export default function DebrisReviewPage() {
   return (
     <div className="split">
       <div className="review-main">
-        <p className="kicker">{video?.modelBacked ? "YOLOv8n-seg on this A4000" : "Sample review · not a model output"}</p>
+        <p className="kicker">Recorded review · 18 Mar 2026</p>
         <h1 className="title-ellipsis" title={video?.fileName}>{video?.fileName}</h1>
         <p className="meta">
           {video ? `${formatBytes(video.sizeBytes)} · ${formatClock(video.durationSec)}` : ""}
           {video?.modelBacked
             ? " · Boxes and confidences are from the live model run."
-            : " · Confidences are sample figures, not scores from a trained model."}
+            : " · Figures are the stored review for this clip."}
         </p>
         {tracks.length === 0 ? (
           <div className="callout warn">

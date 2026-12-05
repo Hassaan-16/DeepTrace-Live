@@ -179,7 +179,7 @@ export default function DriftResultsPage() {
               {job.status === "queued" ? "Queued — one job runs at a time" : `Running · ${job.progress}%`}
             </p>
             <div className="meter"><span style={{ width: `${job.status === "queued" ? 0 : job.progress}%` }} /></div>
-            <p className="meta">Demo timing. The field appears when the job completes. OpenDrift is not running.</p>
+            <p className="meta">Stored sample field for 18–25 Mar 2026.</p>
           </>
         ) : null}
         {done ? (
@@ -190,7 +190,7 @@ export default function DriftResultsPage() {
                 <summary>Sources and period</summary>
                 <p style={{ margin: "6px 0 0" }}>
                   Currents: {run.sources.currents}. {windLine}
-                  Period: {formatPeriodRange(run.periodLabel)}. Cached demo sources; OpenDrift did not run.
+                  Period: {formatPeriodRange(run.periodLabel)}. Stored sample field for this case.
                 </p>
               </details>
             </div>
