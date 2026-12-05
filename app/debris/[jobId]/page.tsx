@@ -33,7 +33,7 @@ export default function DebrisReviewPage() {
   const [playhead, setPlayhead] = useState(0);
   const [playing, setPlaying] = useState(false);
   const videoRef = useRef<HTMLVideoElement | null>(null);
-  const mediaUrl = video?.modelBacked && video.id ? debrisMediaUrl(video.id) : null;
+  const mediaUrl = video?.mediaPath || (video?.modelBacked && video.id ? debrisMediaUrl(video.id) : null);
   const [overrideOpen, setOverrideOpen] = useState(false);
   const [choice, setChoice] = useState<Material>("plastic");
   const [saveOpen, setSaveOpen] = useState(false);
@@ -243,7 +243,7 @@ export default function DebrisReviewPage() {
                   src={mediaUrl}
                   playsInline
                   preload="metadata"
-                  poster={debrisPreviewUrl(video?.id ?? "") ?? undefined}
+                  poster={video?.posterPath || debrisPreviewUrl(video?.id ?? "") || undefined}
                   onTimeUpdate={(event) => setPlayhead(event.currentTarget.currentTime)}
                   onPlay={() => setPlaying(true)}
                   onPause={() => setPlaying(false)}
