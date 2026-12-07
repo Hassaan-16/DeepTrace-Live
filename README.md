@@ -28,6 +28,8 @@ npm ci
 npm run dev
 ```
 
+or run with start.bat (create and run the .bat file)
+
 Open http://localhost:3000. Do not set `NEXT_PUBLIC_API_URL`.
 
 ## Vercel Hobby
