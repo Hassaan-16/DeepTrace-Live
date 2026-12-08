@@ -1066,6 +1066,68 @@ html.is-landing body {
   object-position: center 42%;
   display: block;
 }
+.explore {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.explore-open {
+  background: none;
+  border: 0;
+  padding: 14px 18px 10px;
+  color: #1a3f56;
+  text-decoration: none;
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.46em;
+  text-indent: 0.46em;
+  text-transform: uppercase;
+}
+.explore-menu {
+  position: absolute;
+  top: calc(100% - 8px);
+  left: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  min-width: 168px;
+  margin: 0;
+  padding: 6px 0;
+  background: rgba(255, 255, 255, 0.28);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translate(-50%, -4px);
+  transition: opacity 0.22s ease, transform 0.22s ease, visibility 0.22s ease;
+}
+.explore:hover .explore-menu,
+.explore:focus-within .explore-menu {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translate(-50%, 0);
+}
+.explore-menu a {
+  padding: 11px 22px;
+  color: #1a3f56;
+  text-align: center;
+  text-decoration: none;
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+}
+.explore-menu a:hover {
+  color: #0e2c3e;
+}
 .landing-hero::after {
   content: "";
   position: absolute;
@@ -1105,6 +1167,35 @@ html.is-landing body {
 }
 .landing-lines p + p {
   margin-top: 1.35em;
+}
+.landing-architecture {
+  padding-top: 22vh;
+  padding-bottom: 8vh;
+}
+.landing-mission {
+  min-height: 70vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.6em;
+  padding: 18vh 14vw;
+  text-align: center;
+}
+.landing-mission p {
+  margin: 0;
+  max-width: 16em;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(2rem, 3.4vw, 3.4rem);
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+  color: #1a3f56;
+}
+.landing-mission p + p {
+  max-width: 18em;
+  font-size: clamp(1.35rem, 2vw, 1.85rem);
+  color: #5e727c;
 }
 .landing-arch {
   min-height: 100vh;

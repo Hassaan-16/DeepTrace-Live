@@ -116,6 +116,14 @@ export default function Landing() {
       <div className="landing-track" ref={track}>
         <section className="landing-hero" aria-label="Dubai">
           <img src={HERO} alt="Dubai" />
+          <nav className="explore" aria-label="Explore">
+            <Link className="explore-open" href="/home">Explore</Link>
+            <div className="explore-menu">
+              <Link href="/home">home</Link>
+              <Link href="/oil/job_sar_01">OIL</Link>
+              <Link href="/debris/job_vid_01">DEBRIS</Link>
+            </div>
+          </nav>
         </section>
 
         <section className="landing-statement">
@@ -124,9 +132,14 @@ export default function Landing() {
         </section>
 
         <section className="landing-lines">
-          <p>Oil from radar.</p>
-          <p>Debris from the camera.</p>
-          <p>Drift across seven days.</p>
+          <p>DeepTrace is one system for a coast.</p>
+          <p>Radar, the camera, and drift share a single case.</p>
+        </section>
+
+        <section className="landing-lines landing-architecture">
+          <p>A radar model finds the slick.</p>
+          <p>A camera model finds the debris.</p>
+          <p>A drift model carries both forward.</p>
         </section>
 
         <section className="landing-arch" aria-label="Model architecture">
@@ -142,6 +155,11 @@ export default function Landing() {
             <Drift />
             <figcaption>Drift simulation</figcaption>
           </figure>
+        </section>
+
+        <section className="landing-mission">
+          <p>The only system of its kind.</p>
+          <p>No other holds the slick, the debris, and the drift in one approach.</p>
         </section>
 
         <section className="landing-close">
