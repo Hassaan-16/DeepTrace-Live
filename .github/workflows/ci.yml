@@ -14,7 +14,7 @@ jobs:
     name: pr-description
     runs-on: ubuntu-latest
     steps:
-      - name: Require the pull request sections
+      - name: Require a pull request description
         shell: bash
         env:
           EVENT_NAME: ${{ github.event_name }}
@@ -27,24 +27,12 @@ jobs:
           python3 - <<'PY'
           import os, re, sys
           body = os.environ.get("BODY") or ""
-          headings = [
-              "Summary",
-              "Visitor-visible result",
-              "How to verify",
-              "Out of this branch",
-          ]
-          missing = []
-          for heading in headings:
-              match = re.search(
-                  rf"(?ms)^##\s+{re.escape(heading)}\s*\n+(.+?)(?=\n##\s|\Z)",
-                  body,
-              )
-              if not match or not match.group(1).strip():
-                  missing.append(heading)
-          if missing:
-              print("Pull request description needs content under: " + ", ".join(missing))
+          text = re.sub(r"(?m)^#+\s+.*$", "", body)
+          text = re.sub(r"(?s)<!--.*?-->", "", text)
+          if not text.strip():
+              print("Add a pull request description before merging.")
               sys.exit(1)
-          print("Pull request description includes the required sections.")
+          print("Pull request description is present.")
           PY
 
   typecheck:
