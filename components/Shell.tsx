@@ -14,7 +14,7 @@ type NavItem = {
 };
 
 const NAV: NavItem[] = [
-  { href: "/", label: "Home", icon: "M4 11 L12 4 L20 11 V20 H14 V14 H10 V20 H4 Z" },
+  { href: "/home", label: "Home", icon: "M4 11 L12 4 L20 11 V20 H14 V14 H10 V20 H4 Z" },
   { href: "/debris", label: "Debris", glyph: "stones" },
   { href: "/oil", label: "Oil", icon: "M12 3 C8 8 6 11 6 14 A6 6 0 0 0 18 14 C18 11 16 8 12 3 Z" },
   { href: "/map", label: "Map", icon: "M12 21 S5 14 5 9 A7 7 0 0 1 19 9 C19 14 12 21 12 21 Z M12 11.5 A2 2 0 1 0 12 7.5 A2 2 0 0 0 12 11.5 Z" },
@@ -43,7 +43,7 @@ function NavGlyph({ item }: { item: NavItem }) {
 }
 
 function titleFor(path: string): string {
-  if (path === "/") return "Home";
+  if (path === "/home") return "Home";
   if (path.startsWith("/debris")) return "Debris analysis";
   if (path.startsWith("/oil")) return "Oil analysis";
   if (path.startsWith("/drift/new")) return "Drift setup";
@@ -101,7 +101,7 @@ export default function Shell({ children }: { children: ReactNode }) {
         </div>
         <nav>
           {NAV.map((item) => {
-            const active = item.href === "/" ? path === "/" : path === item.href || path.startsWith(`${item.href}/`);
+            const active = item.href === "/home" ? path === "/home" : path === item.href || path.startsWith(`${item.href}/`);
             return (
               <Link key={item.href} href={item.href} className={active ? "nav-link active" : "nav-link"} title={item.label}>
                 <NavGlyph item={item} />
