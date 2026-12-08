@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef } from "react";
 
-const HERO = "/samples/dubai_emirate_ocean_20261208_193707.png";
+const HERO = "/samples/dubai_emirate_ocean_new_20261209_011433.png";
 
 export default function Landing() {
   const root = useRef<HTMLDivElement>(null);
