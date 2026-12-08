@@ -1176,7 +1176,7 @@ html.is-landing body {
 }
 .landing-lines p {
   margin: 0 auto;
-  max-width: 16em;
+  max-width: 22em;
   font-family: var(--font-display);
   font-weight: 500;
   font-size: clamp(1.7rem, 2.6vw, 2.35rem);
@@ -1188,21 +1188,21 @@ html.is-landing body {
   margin-top: 1.35em;
 }
 .landing-model {
-  padding: 18vh 16vw 8vh;
-  text-align: center;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6vw;
+  align-items: start;
+  padding: 10vh 8vw 8vh;
+  text-align: left;
 }
 .landing-model p {
-  margin: 0 auto;
-  max-width: 40rem;
+  margin: 0;
   font-family: var(--font-display);
   font-weight: 500;
-  font-size: clamp(1.35rem, 2.1vw, 1.8rem);
+  font-size: clamp(1.2rem, 1.6vw, 1.5rem);
   line-height: 1.45;
   letter-spacing: -0.02em;
   color: #3e5562;
-}
-.landing-model p + p {
-  margin-top: 1.7em;
 }
 .landing-waters {
   display: grid;
@@ -1329,7 +1329,12 @@ html.is-landing body {
   }
   .landing-statement { padding-top: 14vh; }
   .landing-lines { padding-top: 16vh; }
-  .landing-model { padding-left: 8vw; padding-right: 8vw; }
+  .landing-model {
+    grid-template-columns: 1fr;
+    gap: 2.2em;
+    padding-left: 8vw;
+    padding-right: 8vw;
+  }
   .landing-waters {
     grid-template-columns: 1fr;
     gap: 8vh;

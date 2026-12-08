@@ -141,17 +141,8 @@ export default function Landing() {
         </section>
 
         <section className="landing-lines">
-          <p>DeepTrace is one system for a coast.</p>
+          <p>DeepTrace is one system for the world's oceans.</p>
           <p>Radar, the camera, and drift share a single case.</p>
-        </section>
-
-        <section className="landing-model">
-          <p>
-            The model works in stages, and each stage keeps the last. Radar outlines the oil on the surface. The camera separates debris in the water, piece by piece. Drift then carries both with the sea, so a sighting becomes the path it will take.
-          </p>
-          <p>
-            That path is the environmental difference. A slick met offshore does not oil a mangrove. Debris taken at sea does not bed into a reef. A coast that can see where the damage is going can still be spared it.
-          </p>
         </section>
 
         <section className="landing-waters" aria-label="Clean and dirty water">
@@ -163,6 +154,15 @@ export default function Landing() {
             <img src="/samples/dubai_emirate_terracotta_gery_20261209_012706.png" alt="Dubai coast in laden water" />
             <figcaption>Dirty</figcaption>
           </figure>
+        </section>
+
+        <section className="landing-model">
+          <p>
+            The model works in stages, and each stage keeps the last. Radar outlines the oil on the surface. The camera separates debris in the water, piece by piece. Drift then carries both with the sea, so a sighting becomes the path it will take.
+          </p>
+          <p>
+            That path is the environmental difference. A slick met offshore does not oil a mangrove. Debris taken at sea does not bed into a reef. A coast that can see where the damage is going can still be spared it.
+          </p>
         </section>
 
         <section className="landing-arch" aria-label="Model architecture">
