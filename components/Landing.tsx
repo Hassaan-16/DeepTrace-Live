@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef } from "react";
 
-const HERO = "/samples/dubai_emirate_ocean_20261208_193707.png";
+const HERO = "/samples/dubai_emirate_ocean_new_20261209_011433.png";
 
 export default function Landing() {
   const root = useRef<HTMLDivElement>(null);
@@ -111,19 +111,28 @@ export default function Landing() {
         >
           DeepTrace
         </button>
+        <nav className="explore" aria-label="Explore">
+          <Link className="explore-open" href="/home">Explore</Link>
+          <div className="explore-menu">
+            <Link href="/home">
+              <span>home</span>
+              <small>The recorded case for this coast.</small>
+            </Link>
+            <Link href="/oil/job_sar_01">
+              <span>OIL</span>
+              <small>The slick, outlined from radar.</small>
+            </Link>
+            <Link href="/debris/job_vid_01">
+              <span>DEBRIS</span>
+              <small>The pieces, masked in the frame.</small>
+            </Link>
+          </div>
+        </nav>
       </header>
 
       <div className="landing-track" ref={track}>
         <section className="landing-hero" aria-label="Dubai">
           <img src={HERO} alt="Dubai" />
-          <nav className="explore" aria-label="Explore">
-            <Link className="explore-open" href="/home">Explore</Link>
-            <div className="explore-menu">
-              <Link href="/home">home</Link>
-              <Link href="/oil/job_sar_01">OIL</Link>
-              <Link href="/debris/job_vid_01">DEBRIS</Link>
-            </div>
-          </nav>
         </section>
 
         <section className="landing-statement">
@@ -132,14 +141,28 @@ export default function Landing() {
         </section>
 
         <section className="landing-lines">
-          <p>DeepTrace is one system for a coast.</p>
+          <p>DeepTrace is one system for the world's oceans.</p>
           <p>Radar, the camera, and drift share a single case.</p>
         </section>
 
-        <section className="landing-lines landing-architecture">
-          <p>A radar model finds the slick.</p>
-          <p>A camera model finds the debris.</p>
-          <p>A drift model carries both forward.</p>
+        <section className="landing-waters" aria-label="Clean and dirty water">
+          <figure>
+            <img src="/samples/dubai_emirate_terracotta_20261209_013239.png" alt="Dubai coast in clear water" />
+            <figcaption>Clean</figcaption>
+          </figure>
+          <figure>
+            <img src="/samples/dubai_emirate_terracotta_gery_20261209_012706.png" alt="Dubai coast in laden water" />
+            <figcaption>Dirty</figcaption>
+          </figure>
+        </section>
+
+        <section className="landing-model">
+          <p>
+            The model works in stages, and each stage keeps the last. Radar outlines the oil on the surface. The camera separates debris in the water, piece by piece. Drift then carries both with the sea, so a sighting becomes the path it will take.
+          </p>
+          <p>
+            That path is the environmental difference. A slick met offshore does not oil a mangrove. Debris taken at sea does not bed into a reef. A coast that can see where the damage is going can still be spared it.
+          </p>
         </section>
 
         <section className="landing-arch" aria-label="Model architecture">
